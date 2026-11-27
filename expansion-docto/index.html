@@ -28,7 +28,19 @@
       line-height: 1.55;
     }
     .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
-    .gate, .brief { padding: 48px 0 72px; }
+    .gate, .brief { padding: 28px 0 72px; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+    #salir {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+    }
+    #salir:hover { color: var(--ink); }
     .gate { min-height: 100vh; display: grid; align-items: center; }
     .gate[hidden], .brief[hidden] { display: none; }
     .card {
@@ -135,6 +147,9 @@
   </section>
 
   <main class="brief wrap" id="brief" hidden>
+    <div class="topbar">
+      <button type="button" id="salir">Salir</button>
+    </div>
     <div class="tabs" role="tablist" aria-label="Documentos">
       <button type="button" role="tab" id="tab-mobileapp" aria-controls="mobileapp" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg>
@@ -459,6 +474,15 @@
     }
 
     if (sessionStorage.getItem(storageKey) === "1") openBrief();
+
+    document.getElementById("salir").addEventListener("click", () => {
+      sessionStorage.removeItem(storageKey);
+      brief.hidden = true;
+      gate.hidden = false;
+      form.reset();
+      error.textContent = "";
+      window.scrollTo(0, 0);
+    });
 
     document.querySelectorAll(".tabs button").forEach((tab) => {
       tab.addEventListener("click", () => {
