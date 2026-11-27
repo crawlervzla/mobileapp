@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
-  <title>Expansión DoctoHC</title>
+  <title>Plan de expansión DoctoHC</title>
   <link rel="icon" href="/src/favicon.webp" type="image/webp">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
@@ -88,13 +88,15 @@
       font-weight: 700;
       padding: 10px 12px;
       cursor: pointer;
-      white-space: nowrap;
+      line-height: 1.15;
+      text-align: center;
+      white-space: normal;
     }
     .tabs button svg { width: 16px; height: 16px; flex: none; }
     .tabs button[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
     @media (max-width: 520px) {
       .tabs { gap: 6px; }
-      .tabs button { font-size: 13px; padding: 10px 8px; gap: 4px; }
+      .tabs button { font-size: 12px; padding: 8px 8px; gap: 4px; }
     }
     .panel { margin-top: 14px; }
     .panel[hidden] { display: none; }
@@ -136,7 +138,7 @@
     <div class="wrap">
       <form class="card" id="gate-form">
         <span class="eyebrow">Documento interno</span>
-        <h1>Expansión DoctoHC</h1>
+        <h1>Plan de expansión DoctoHC</h1>
         <p class="lead">Este material no forma parte del sitio público.</p>
         <label for="clave">Clave</label>
         <input id="clave" name="clave" type="password" autocomplete="current-password" required>
@@ -153,15 +155,15 @@
     <div class="tabs" role="tablist" aria-label="Documentos">
       <button type="button" role="tab" id="tab-mobileapp" aria-controls="mobileapp" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg>
-        Mobileapp
+        Mobileapp SpA
       </button>
       <button type="button" role="tab" id="tab-propuesta" aria-controls="propuesta" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
-        Propuesta
+        Plan de expansión
       </button>
       <button type="button" role="tab" id="tab-ingresos" aria-controls="ingresos" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6 9.5v5"/><path d="M18 9.5v5"/></svg>
-        Ingresos
+        Escenarios de ingreso
       </button>
     </div>
 
@@ -170,7 +172,7 @@
 
     <div class="stack">
       <details>
-        <summary>Qué hacemos</summary>
+        <summary>Desarrollo de modelos de negocio</summary>
         <div class="body">
           <p>Mobileapp SpA desarrolla modelos de negocios digitales.</p>
           <p>El trabajo consiste en crear negocios digitales, desarrollar un plan de posicionamiento y sostener un mínimo de seis meses de ventas para cotizar cada desarrollo en un portafolio de negocios.</p>
@@ -178,7 +180,7 @@
       </details>
 
       <details>
-        <summary>Modelos en nuestro portafolio</summary>
+        <summary>Portafolio de modelos</summary>
         <div class="body">
           <p>Hay tres modelos. Dos están en producción y uno en desarrollo.</p>
           <p class="tree">Mobileapp</p>
@@ -191,7 +193,7 @@
       </details>
 
       <details>
-        <summary>Ingreso en corto tiempo</summary>
+        <summary>Generación de ingresos a corto plazo</summary>
         <div class="body">
           <p>El modelo con más potencial de generar ingresos en corto tiempo es DoctoHC.com en Venezuela.</p>
           <p>La base de partida es el colegio de médicos: hay más de 66.000 profesionales registrados.</p>
@@ -199,7 +201,7 @@
       </details>
 
       <details>
-        <summary>Prioridad de mercado</summary>
+        <summary>Mercado prioritario</summary>
         <div class="body">
           <ul>
             <li>Médicos: ~80.000.</li>
@@ -213,7 +215,7 @@
       </details>
 
       <details>
-        <summary>Cobertura en los primeros 3 a 5 años</summary>
+        <summary>Cobertura proyectada a 3-5 años</summary>
         <div class="body">
           <p>Estas cifras son el objetivo de negocio para los primeros años.</p>
           <ul>
@@ -225,7 +227,7 @@
       </details>
 
       <details>
-        <summary>Estimación de ingresos por cuentas verificadas</summary>
+        <summary>Ingresos proyectados por cuentas verificadas</summary>
         <div class="body">
           <table>
             <thead>
@@ -267,7 +269,7 @@
       </details>
 
       <details>
-        <summary>Precios por rol</summary>
+        <summary>Tarifas por rol</summary>
         <div class="body">
           <p class="note">No todos pagan el mismo monto. Algunos roles tienen precios distintos.</p>
           <table>
@@ -291,14 +293,14 @@
     <div class="panel" id="propuesta" role="tabpanel" aria-labelledby="tab-propuesta" hidden>
       <div class="stack">
         <details open>
-          <summary>La idea</summary>
+          <summary>Enfoque de expansión</summary>
           <div class="body">
             <p>En lugar de intentar captar miles de profesionales directamente, vamos a construir una red de personas que ya conocen cada sector y que tienen contactos dentro de él.</p>
             <p>Nosotros nos enfocamos en desarrollar la plataforma, mejorar la experiencia de los usuarios y hacer crecer el ecosistema. Al mismo tiempo, creamos una estructura de líderes que nos ayuden a llegar más rápido y con más confianza a cada grupo profesional.</p>
           </div>
         </details>
         <details>
-          <summary>Cómo lo vemos</summary>
+          <summary>Primera etapa</summary>
           <div class="body">
             <p>En una primera etapa queremos enfocarnos en cinco áreas:</p>
             <ul>
@@ -313,7 +315,7 @@
           </div>
         </details>
         <details>
-          <summary>Cómo funcionará</summary>
+          <summary>Estructura por área</summary>
           <div class="body">
             <p>La idea es contar con un responsable por cada área.</p>
             <ul>
@@ -327,7 +329,7 @@
           </div>
         </details>
         <details>
-          <summary>Modelo de crecimiento</summary>
+          <summary>Fondo de expansión</summary>
           <div class="body">
             <p>Queremos que las personas que ayuden a crecer la plataforma también se beneficien de ese crecimiento.</p>
             <p>Por eso se contempla un fondo de expansión equivalente hasta al 30% de los ingresos generados por las suscripciones verificadas.</p>
@@ -342,14 +344,14 @@
           </div>
         </details>
         <details>
-          <summary>Participación en el proyecto</summary>
+          <summary>Participación en la empresa</summary>
           <div class="body">
             <p>Además del fondo de expansión, existe una participación del 5% en la empresa para quien lidere y consolide esta estructura de crecimiento.</p>
             <p>Esa participación se gana en el tiempo, acompañando el desarrollo del proyecto y ayudando a convertir esta visión en una operación real.</p>
           </div>
         </details>
         <details>
-          <summary>Objetivos iniciales</summary>
+          <summary>Objetivos de la primera etapa</summary>
           <div class="body">
             <ul>
               <li>Tener un líder para cada una de las cinco áreas principales.</li>
@@ -360,7 +362,7 @@
           </div>
         </details>
         <details>
-          <summary>Hacia dónde vamos</summary>
+          <summary>Visión del ecosistema</summary>
           <div class="body">
             <p>Hoy DoctoHC es una plataforma.</p>
             <p>La idea es que en los próximos años se convierta en un ecosistema donde un médico pueda encontrar pacientes, derivar exámenes, trabajar con farmacias, relacionarse con seguros y colaborar con otros profesionales desde un mismo lugar.</p>
@@ -373,7 +375,7 @@
     <div class="panel" id="ingresos" role="tabpanel" aria-labelledby="tab-ingresos" hidden>
       <div class="stack">
         <details open>
-          <summary>La idea</summary>
+          <summary>Ingreso recurrente</summary>
           <div class="body">
             <p>La idea de este modelo es que todos ganen cuando la comunidad crece.</p>
             <p>Los ingresos son mensuales y recurrentes mientras los profesionales continúen activos dentro de DoctoHC.</p>
@@ -381,7 +383,7 @@
           </div>
         </details>
         <details>
-          <summary>Escenario 1: inicio del proyecto</summary>
+          <summary>Escenario 1: arranque</summary>
           <div class="body">
             <p>Supongamos que entre todos los líderes logramos alcanzar:</p>
             <ul>
@@ -398,7 +400,7 @@
           </div>
         </details>
         <details>
-          <summary>Escenario 2: primera consolidación</summary>
+          <summary>Escenario 2: consolidación inicial</summary>
           <div class="body">
             <p>Supongamos que alcanzamos 2.500 profesionales activos.</p>
             <p>Facturación aproximada: USD 24.975 mensuales.</p>
@@ -407,7 +409,7 @@
           </div>
         </details>
         <details>
-          <summary>Escenario 3: objetivo principal</summary>
+          <summary>Escenario 3: meta principal</summary>
           <div class="body">
             <p>Supongamos que alcanzamos 5.000 profesionales activos.</p>
             <p>Facturación aproximada: USD 49.950 mensuales.</p>
@@ -417,7 +419,7 @@
           </div>
         </details>
         <details>
-          <summary>Qué puede ganar un líder de área</summary>
+          <summary>Ingreso del líder de área</summary>
           <div class="body">
             <p>Imaginemos que un responsable desarrolla una comunidad de 500 profesionales activos.</p>
             <p>Esos 500 profesionales generan aproximadamente USD 4.995 mensuales.</p>
@@ -427,7 +429,7 @@
           </div>
         </details>
         <details>
-          <summary>Qué puede ganar la responsable de expansión</summary>
+          <summary>Ingreso de la responsable de expansión</summary>
           <div class="body">
             <p>La responsable de expansión construye y coordina toda la red. Por esa razón participa de los resultados generales del ecosistema.</p>
             <p>Si la red completa genera USD 50.000 mensuales y recibe un 10% de los ingresos generados por la red: USD 5.000 mensuales.</p>
@@ -436,7 +438,7 @@
           </div>
         </details>
         <details>
-          <summary>Por qué este modelo</summary>
+          <summary>Fundamento del modelo</summary>
           <div class="body">
             <p>Los intereses quedan alineados.</p>
             <ul>
