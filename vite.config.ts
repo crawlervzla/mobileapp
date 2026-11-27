@@ -88,6 +88,7 @@ export default defineConfig({
         clientes: resolve("clientes/index.html"),
         contacto: resolve("contacto/index.html"),
         privacidad: resolve("privacidad/index.html"),
+        expansionDocto: resolve("expansion-docto/index.html"),
       },
     },
   },

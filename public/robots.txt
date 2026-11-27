@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /expansion-docto
 Sitemap: https://www.mobileapp.cl/sitemap.xml
