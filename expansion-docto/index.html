@@ -48,7 +48,7 @@
       padding: 12px 14px;
       font: inherit;
     }
-    button {
+    #gate-form button {
       margin-top: 14px;
       border: 0;
       border-radius: 999px;
@@ -59,6 +59,21 @@
       padding: 12px 18px;
       cursor: pointer;
     }
+    .tabs { display: flex; gap: 8px; margin-top: 36px; }
+    .tabs button {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .panel { margin-top: 14px; }
+    .panel[hidden] { display: none; }
     .error { min-height: 1.4em; margin-top: 10px; color: #b42318; font-size: 14px; }
     .lead { margin-top: 12px; max-width: 62ch; }
     .stack { display: grid; gap: 10px; margin-top: 28px; }
@@ -109,20 +124,19 @@
 
   <main class="brief wrap" id="brief" hidden>
     <span class="eyebrow">Mobileapp SpA</span>
-    <h1>Expansión DoctoHC</h1>
-    <p class="lead">Negocios digitales con plan de posicionamiento y un mínimo de seis meses de ventas, para cotizarlos en un portafolio al que entran personas que buscan comprar estos desarrollos.</p>
+    <p class="lead">Mobileapp desarrolla modelos de negocios digitales. El trabajo consiste en crear negocios digitales, desarrollar un plan de posicionamiento y sostener un mínimo de seis meses de ventas para cotizar cada desarrollo en un portafolio de negocios.</p>
 
     <div class="stack">
-      <details open>
-        <summary>La sociedad y el objeto</summary>
+      <details>
+        <summary>Qué hacemos</summary>
         <div class="body">
-          <p>Mobileapp SpA está constituida con el objeto de desarrollo de modelos de negocios.</p>
+          <p>Mobileapp SpA desarrolla modelos de negocios digitales.</p>
           <p>El trabajo consiste en crear negocios digitales, desarrollar un plan de posicionamiento y sostener un mínimo de seis meses de ventas para cotizar cada desarrollo en un portafolio de negocios.</p>
         </div>
       </details>
 
       <details>
-        <summary>Modelos en el portafolio</summary>
+        <summary>Modelos en nuestro portafolio</summary>
         <div class="body">
           <p>Hay tres modelos. Dos están en producción y uno en desarrollo.</p>
           <p class="tree">Mobileapp</p>
@@ -230,6 +244,175 @@
         </div>
       </details>
     </div>
+
+    <div class="tabs" role="tablist" aria-label="Documentos">
+      <button type="button" role="tab" id="tab-propuesta" aria-controls="propuesta" aria-selected="true">Propuesta</button>
+      <button type="button" role="tab" id="tab-ingresos" aria-controls="ingresos" aria-selected="false">Ingresos</button>
+    </div>
+
+    <div class="panel" id="propuesta" role="tabpanel" aria-labelledby="tab-propuesta">
+      <div class="stack">
+        <details open>
+          <summary>La idea</summary>
+          <div class="body">
+            <p>En lugar de intentar captar miles de profesionales directamente, vamos a construir una red de personas que ya conocen cada sector y que tienen contactos dentro de él.</p>
+            <p>Nosotros nos enfocamos en desarrollar la plataforma, mejorar la experiencia de los usuarios y hacer crecer el ecosistema. Al mismo tiempo, creamos una estructura de líderes que nos ayuden a llegar más rápido y con más confianza a cada grupo profesional.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Cómo lo vemos</summary>
+          <div class="body">
+            <p>En una primera etapa queremos enfocarnos en cinco áreas:</p>
+            <ul>
+              <li>Médicos</li>
+              <li>Enfermería</li>
+              <li>Farmacias</li>
+              <li>Laboratorios clínicos</li>
+              <li>Corredores de seguros</li>
+            </ul>
+            <p>Para cada una de estas áreas buscamos una persona que conozca bien su rubro, tenga contactos y pueda ayudarnos a crecer.</p>
+            <p>Buscamos referentes que entiendan cómo funciona su sector y que puedan acercar DoctoHC a otros profesionales.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Cómo funcionará</summary>
+          <div class="body">
+            <p>La idea es contar con un responsable por cada área.</p>
+            <ul>
+              <li>Un responsable de médicos.</li>
+              <li>Un responsable de enfermería.</li>
+              <li>Un responsable de farmacias.</li>
+              <li>Un responsable de laboratorios.</li>
+              <li>Un responsable de seguros.</li>
+            </ul>
+            <p>Cada uno ayudará a incorporar profesionales de su sector y a generar confianza dentro de la comunidad.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Modelo de crecimiento</summary>
+          <div class="body">
+            <p>Queremos que las personas que ayuden a crecer la plataforma también se beneficien de ese crecimiento.</p>
+            <p>Por eso se contempla un fondo de expansión equivalente hasta al 30% de los ingresos generados por las suscripciones verificadas.</p>
+            <p>Ese fondo se utilizará para:</p>
+            <ul>
+              <li>Comisiones.</li>
+              <li>Bonos por resultados.</li>
+              <li>Programas de referidos.</li>
+              <li>Incentivos para líderes y colaboradores.</li>
+            </ul>
+            <p>La distribución se define con flexibilidad, para negociar según el aporte de cada persona y la capacidad de crecimiento que tenga dentro de su sector.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Participación en el proyecto</summary>
+          <div class="body">
+            <p>Además del fondo de expansión, existe una participación del 5% en la empresa para quien lidere y consolide esta estructura de crecimiento.</p>
+            <p>Esa participación se gana en el tiempo, acompañando el desarrollo del proyecto y ayudando a convertir esta visión en una operación real.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Objetivos iniciales</summary>
+          <div class="body">
+            <ul>
+              <li>Tener un líder para cada una de las cinco áreas principales.</li>
+              <li>Alcanzar los primeros 1.000 profesionales verificados.</li>
+              <li>Crear alianzas con organizaciones relevantes del sector salud.</li>
+              <li>Construir una red estable que pueda seguir creciendo sin depender de una sola persona.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Hacia dónde vamos</summary>
+          <div class="body">
+            <p>Hoy DoctoHC es una plataforma.</p>
+            <p>La idea es que en los próximos años se convierta en un ecosistema donde un médico pueda encontrar pacientes, derivar exámenes, trabajar con farmacias, relacionarse con seguros y colaborar con otros profesionales desde un mismo lugar.</p>
+            <p>Para lograrlo necesitamos una red de personas comprometidas con el proyecto, que entiendan cada sector y que nos ayuden a abrir puertas que de otra manera tomarían mucho más tiempo.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="panel" id="ingresos" role="tabpanel" aria-labelledby="tab-ingresos" hidden>
+      <div class="stack">
+        <details open>
+          <summary>La idea</summary>
+          <div class="body">
+            <p>La idea de este modelo es que todos ganen cuando la comunidad crece.</p>
+            <p>Los ingresos son mensuales y recurrentes mientras los profesionales continúen activos dentro de DoctoHC.</p>
+            <p>Para los ejemplos utilizaremos el plan de verificación profesional de USD 9,99 al mes.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Escenario 1: inicio del proyecto</summary>
+          <div class="body">
+            <p>Supongamos que entre todos los líderes logramos alcanzar:</p>
+            <ul>
+              <li>500 médicos</li>
+              <li>200 enfermeras</li>
+              <li>50 farmacias</li>
+              <li>30 laboratorios</li>
+              <li>20 corredores de seguros</li>
+            </ul>
+            <p>Total aproximado: 800 profesionales y empresas verificadas.</p>
+            <p>Facturación aproximada: USD 7.992 mensuales.</p>
+            <p>Si se destina el 30% al crecimiento: USD 2.397 mensuales.</p>
+            <p>De ese monto se benefician el responsable de expansión, los líderes de cada área, y los incentivos especiales de crecimiento.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Escenario 2: primera consolidación</summary>
+          <div class="body">
+            <p>Supongamos que alcanzamos 2.500 profesionales activos.</p>
+            <p>Facturación aproximada: USD 24.975 mensuales.</p>
+            <p>Fondo de crecimiento (30%): USD 7.492 mensuales.</p>
+            <p>En este punto ya es posible que los líderes más activos generen ingresos mensuales relevantes solamente por mantener y hacer crecer sus comunidades.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Escenario 3: objetivo principal</summary>
+          <div class="body">
+            <p>Supongamos que alcanzamos 5.000 profesionales activos.</p>
+            <p>Facturación aproximada: USD 49.950 mensuales.</p>
+            <p>Fondo de crecimiento (30%): USD 14.985 mensuales.</p>
+            <p>Aquí ya estamos hablando de una estructura donde la red completa puede sostenerse por sí sola.</p>
+            <p>Los responsables de área tendrían ingresos recurrentes cada mes y la responsable de expansión estaría participando del crecimiento de toda la red.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Qué puede ganar un líder de área</summary>
+          <div class="body">
+            <p>Imaginemos que un responsable desarrolla una comunidad de 500 profesionales activos.</p>
+            <p>Esos 500 profesionales generan aproximadamente USD 4.995 mensuales.</p>
+            <p>Si recibe una participación del 20% sobre su comunidad: USD 999 mensuales.</p>
+            <p>Si logra desarrollar una comunidad de 1.000 profesionales: USD 1.998 mensuales.</p>
+            <p>Mientras esa comunidad permanezca activa, los ingresos continúan.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Qué puede ganar la responsable de expansión</summary>
+          <div class="body">
+            <p>La responsable de expansión construye y coordina toda la red. Por esa razón participa de los resultados generales del ecosistema.</p>
+            <p>Si la red completa genera USD 50.000 mensuales y recibe un 10% de los ingresos generados por la red: USD 5.000 mensuales.</p>
+            <p>Si la red alcanza USD 100.000 mensuales, su participación podría representar USD 10.000 mensuales.</p>
+            <p>Esto se suma a la participación inicial del 5% en el proyecto.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Por qué este modelo</summary>
+          <div class="body">
+            <p>Los intereses quedan alineados.</p>
+            <ul>
+              <li>DoctoHC crece.</li>
+              <li>Los líderes de cada área crecen.</li>
+              <li>La responsable de expansión crece.</li>
+              <li>La comunidad recibe más valor.</li>
+            </ul>
+            <p>Se recompensa la construcción de relaciones duraderas y comunidades activas dentro de la plataforma.</p>
+            <p>La meta es construir una red profesional sólida que siga creciendo durante años.</p>
+          </div>
+        </details>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -253,6 +436,17 @@
     }
 
     if (sessionStorage.getItem(storageKey) === "1") openBrief();
+
+    document.querySelectorAll(".tabs button").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((item) => {
+          item.setAttribute("aria-selected", String(item === tab));
+        });
+        document.querySelectorAll(".panel").forEach((panel) => {
+          panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+        });
+      });
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
