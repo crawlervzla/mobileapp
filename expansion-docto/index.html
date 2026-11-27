@@ -30,6 +30,7 @@
     .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
     .gate, .brief { padding: 48px 0 72px; }
     .gate { min-height: 100vh; display: grid; align-items: center; }
+    .gate[hidden], .brief[hidden] { display: none; }
     .card {
       background: #fff;
       border: 1px solid var(--line);
@@ -242,6 +243,7 @@
     function openBrief() {
       gate.hidden = true;
       brief.hidden = false;
+      window.scrollTo(0, 0);
     }
 
     async function digest(value) {
