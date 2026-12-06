@@ -7,6 +7,7 @@ assets-extract
 .env
 .env.*
 !.env.example
+api/expansion-document.html
 *.log
 .DS_Store
 

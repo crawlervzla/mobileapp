@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/expansion-docto", "destination": "/api/expansion-docto" },
+    { "source": "/expansion-docto/", "destination": "/api/expansion-docto" }
+  ],
+  "functions": {
+    "api/expansion-docto.ts": {
+      "includeFiles": "api/expansion-document.enc"
+    }
+  }
+}
