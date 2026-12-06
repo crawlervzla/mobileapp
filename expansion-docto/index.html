@@ -153,11 +153,11 @@
       <button type="button" id="salir">Salir</button>
     </div>
     <div class="tabs" role="tablist" aria-label="Documentos">
-      <button type="button" role="tab" id="tab-mobileapp" aria-controls="mobileapp" aria-selected="true">
+      <button type="button" role="tab" id="tab-mobileapp" aria-controls="mobileapp" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg>
         Mobileapp SpA
       </button>
-      <button type="button" role="tab" id="tab-propuesta" aria-controls="propuesta" aria-selected="false">
+      <button type="button" role="tab" id="tab-propuesta" aria-controls="propuesta" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
         Plan de expansión
       </button>
@@ -167,7 +167,7 @@
       </button>
     </div>
 
-    <div class="panel" id="mobileapp" role="tabpanel" aria-labelledby="tab-mobileapp">
+    <div class="panel" id="mobileapp" role="tabpanel" aria-labelledby="tab-mobileapp" hidden>
     <span class="eyebrow">Mobileapp SpA</span>
 
     <div class="stack">
@@ -195,33 +195,59 @@
       <details>
         <summary>Generación de ingresos a corto plazo</summary>
         <div class="body">
-          <p>El modelo con más potencial de generar ingresos en corto tiempo es DoctoHC.com en Venezuela.</p>
-          <p>La base de partida es el colegio de médicos: hay más de 66.000 profesionales registrados.</p>
+          <p>Este plan se concentra en DoctoHC en Venezuela.</p>
+          <p>La cifra de médicos, y la del resto de segmentos, está en Mercado prioritario. Ahí hay una sola base por segmento.</p>
         </div>
       </details>
 
       <details>
         <summary>Mercado prioritario</summary>
         <div class="body">
-          <ul>
-            <li>Médicos: ~80.000.</li>
-            <li>Enfermería: ~55.000–60.000.</li>
-            <li>Farmacias: ~6.600.</li>
-            <li>Corredores de seguros: 5.818.</li>
-            <li>Laboratorios clínicos: cientos. Es una estimación, sin cifra oficial verificada.</li>
-          </ul>
-          <p>Ese grupo representa un ecosistema potencial superior a 145.000 profesionales y miles de empresas de salud.</p>
+          <p>Cada segmento tiene una sola cifra. Si no hay fuente oficial citada, la cifra se trata como estimación propia.</p>
+          <table>
+            <thead>
+              <tr><th>Segmento</th><th>Cifra</th><th>Fuente</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Médicos</td>
+                <td>66.000</td>
+                <td>Colegio de médicos, cifra ya usada en este documento. Nombre oficial y año: [COMPLETAR].</td>
+              </tr>
+              <tr>
+                <td>Enfermería</td>
+                <td>55.000</td>
+                <td>Estimación propia. Antes había un rango de 55.000 a 60.000; se deja el extremo inferior.</td>
+              </tr>
+              <tr>
+                <td>Farmacias</td>
+                <td>6.600</td>
+                <td>Estimación propia. Fuente oficial: [COMPLETAR].</td>
+              </tr>
+              <tr>
+                <td>Corredores de seguros</td>
+                <td>5.818</td>
+                <td>Cifra ya usada en este documento. Fuente: [COMPLETAR]. Hasta citarla, es estimación propia.</td>
+              </tr>
+              <tr>
+                <td>Laboratorios clínicos</td>
+                <td>[COMPLETAR]</td>
+                <td>No hay cifra oficial en este documento. La referencia anterior era una estimación propia de cientos de laboratorios, sin número único.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>La suma de los cuatro segmentos con cifra es 133.418. Los laboratorios no entran en esa suma.</p>
         </div>
       </details>
 
       <details>
         <summary>Cobertura proyectada a 3-5 años</summary>
         <div class="body">
-          <p>Estas cifras son el objetivo de negocio para los primeros años.</p>
+          <p>Estas cifras son el objetivo de negocio para los primeros años. El porcentaje usa como base 133.418, la suma de médicos, enfermería, farmacias y corredores. Los laboratorios quedan fuera hasta tener cifra.</p>
           <ul>
-            <li>Meta inicial: 5.000 profesionales activos, cerca del 3,4% del mercado.</li>
-            <li>Meta de consolidación: 10.000 profesionales, cerca del 6,9%.</li>
-            <li>Liderazgo nacional: 15.000 a 20.000 profesionales, cerca del 10% al 14%.</li>
+            <li>Meta inicial: 5.000 profesionales activos, 3,7% de esa base.</li>
+            <li>Meta de consolidación: 10.000 profesionales, 7,5% de esa base.</li>
+            <li>Liderazgo nacional: 15.000 profesionales, 11,2% de esa base, y 20.000 profesionales, 15,0%.</li>
           </ul>
         </div>
       </details>
@@ -229,6 +255,22 @@
       <details>
         <summary>Ingresos proyectados por cuentas verificadas</summary>
         <div class="body">
+          <p>Los usuarios salen del porcentaje sobre 133.418, redondeado al profesional. El mes multiplica esos usuarios por USD 8,24.</p>
+          <p>Ese ingreso por usuario sale de la mezcla del escenario de arranque, no de cobrar USD 9,99 a todos:</p>
+          <table>
+            <thead>
+              <tr><th>Rol</th><th>Mezcla</th><th>Precio</th><th>Mes en 800 cuentas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Médicos</td><td>500 (62,5%)</td><td>USD 9,99</td><td>USD 4.995,00</td></tr>
+              <tr><td>Enfermería</td><td>200 (25%)</td><td>USD 3,99</td><td>USD 798,00</td></tr>
+              <tr><td>Farmacias</td><td>50 (6,25%)</td><td>USD 7,99</td><td>USD 399,50</td></tr>
+              <tr><td>Laboratorios</td><td>30 (3,75%)</td><td>USD 7,99</td><td>USD 239,70</td></tr>
+              <tr><td>Corredores de seguros</td><td>20 (2,5%)</td><td>USD 7,99</td><td>USD 159,80</td></tr>
+              <tr><td>Total</td><td>800</td><td>USD 8,24 por usuario</td><td>USD 6.592,00</td></tr>
+            </tbody>
+          </table>
+          <p>Supuesto: en los escenarios de abajo la mezcla se mantiene. Si la mezcla cambia, cambia el ingreso por usuario. No es un pronóstico de lo que va a ocurrir.</p>
           <table>
             <thead>
               <tr>
@@ -241,27 +283,27 @@
             <tbody>
               <tr>
                 <td>Conservador (1%)</td>
-                <td>1.450</td>
-                <td>USD 14.486</td>
-                <td>USD 173.830</td>
+                <td>1.334</td>
+                <td>USD 10.992,16</td>
+                <td>USD 131.905,92</td>
               </tr>
               <tr>
                 <td>Realista (3%)</td>
-                <td>4.350</td>
-                <td>USD 43.457</td>
-                <td>USD 521.490</td>
+                <td>4.003</td>
+                <td>USD 32.984,72</td>
+                <td>USD 395.816,64</td>
               </tr>
               <tr>
                 <td>Objetivo (5%)</td>
-                <td>7.250</td>
-                <td>USD 72.428</td>
-                <td>USD 869.130</td>
+                <td>6.671</td>
+                <td>USD 54.969,04</td>
+                <td>USD 659.628,48</td>
               </tr>
               <tr>
                 <td>Liderazgo (10%)</td>
-                <td>14.500</td>
-                <td>USD 144.855</td>
-                <td>USD 1.738.260</td>
+                <td>13.342</td>
+                <td>USD 109.938,08</td>
+                <td>USD 1.319.256,96</td>
               </tr>
             </tbody>
           </table>
@@ -271,18 +313,16 @@
       <details>
         <summary>Tarifas por rol</summary>
         <div class="body">
-          <p class="note">No todos pagan el mismo monto. Algunos roles tienen precios distintos.</p>
+          <p class="note">Los ejemplos usan estos precios. Médicos USD 9,99, enfermería USD 3,99 y el resto de roles de esta etapa USD 7,99.</p>
           <table>
             <thead>
               <tr><th>Rol</th><th>Precio</th></tr>
             </thead>
             <tbody>
               <tr><td>Médicos</td><td>USD 9,99 / mes</td></tr>
-              <tr><td>Enfermeras</td><td>USD 3,99 / mes</td></tr>
-              <tr><td>Corredores de seguros</td><td>USD 7,99 / mes</td></tr>
-              <tr><td>Laboratorios clínicos</td><td>USD 7,99 / mes</td></tr>
-              <tr><td>Farmacias independientes</td><td>USD 9,99 / mes</td></tr>
-              <tr><td>Cadenas de farmacias</td><td>USD 19,99 a 49,99 / mes por sucursal</td></tr>
+              <tr><td>Enfermería</td><td>USD 3,99 / mes</td></tr>
+              <tr><td>Farmacias, laboratorios clínicos y corredores de seguros</td><td>USD 7,99 / mes</td></tr>
+              <tr><td>Cadenas de farmacias</td><td>[COMPLETAR]</td></tr>
             </tbody>
           </table>
         </div>
@@ -290,9 +330,43 @@
     </div>
     </div>
 
-    <div class="panel" id="propuesta" role="tabpanel" aria-labelledby="tab-propuesta" hidden>
+    <div class="panel" id="propuesta" role="tabpanel" aria-labelledby="tab-propuesta">
       <div class="stack">
         <details open>
+          <summary>El cargo</summary>
+          <div class="body">
+            <p>Buscamos un director o una directora de expansión para construir la red de líderes por sector.</p>
+            <p>Objetivo a 6 meses:</p>
+            <ul>
+              <li>Dejar una persona líder en cada una de las cinco áreas.</li>
+              <li>Profesionales verificados en ese plazo: [COMPLETAR].</li>
+            </ul>
+            <p>Objetivo a 12 meses:</p>
+            <ul>
+              <li>Mantener activos a los líderes de las cinco áreas.</li>
+              <li>Profesionales verificados: [COMPLETAR]. El objetivo de la primera etapa sigue siendo 1.000; falta confirmar si ese número corresponde a los 12 meses.</li>
+            </ul>
+            <p>Funciones principales:</p>
+            <ul>
+              <li>Identificar y acordar al líder de cada área.</li>
+              <li>Coordinar esa red para sumar profesionales que se verifiquen y paguen la suscripción.</li>
+              <li>Informar el avance con cuentas activas e ingresos cobrados.</li>
+              <li>Trabajar dentro del contrato de servicios y del reparto fijo del fondo.</li>
+            </ul>
+            <p>Perfil ideal:</p>
+            <ul>
+              <li>Experiencia construyendo redes, equipos o acuerdos.</li>
+              <li>Conocimiento del sector salud, o contactos para llegar a las cinco áreas.</li>
+              <li>Disposición a trabajar con referentes de cada rubro.</li>
+              <li>Requisitos excluyentes: [COMPLETAR].</li>
+            </ul>
+            <p>Dedicación esperada: [COMPLETAR].</p>
+            <p>País de residencia: [COMPLETAR]. El mercado de esta etapa es Venezuela.</p>
+            <p>Reporta a: [COMPLETAR].</p>
+            <p>El desempeño se mira con líderes activos, profesionales verificados cuya suscripción se cobró, retención de esas cuentas e ingreso cobrado de la red. Las metas de cada indicador: [COMPLETAR].</p>
+          </div>
+        </details>
+        <details>
           <summary>Enfoque de expansión</summary>
           <div class="body">
             <p>En lugar de intentar captar miles de profesionales directamente, vamos a construir una red de personas que ya conocen cada sector y que tienen contactos dentro de él.</p>
@@ -329,25 +403,57 @@
           </div>
         </details>
         <details>
+          <summary>Tracción actual</summary>
+          <div class="body">
+            <p>Estos datos son de la operación de hoy. No son una proyección.</p>
+            <ul>
+              <li>Usuarios verificados: [COMPLETAR].</li>
+              <li>Ingresos mensuales cobrados: [COMPLETAR].</li>
+              <li>Ciudades con actividad: [COMPLETAR].</li>
+              <li>Medios de pago activos: [COMPLETAR].</li>
+            </ul>
+            <p>La suscripción se cobra de forma recurrente mientras la cuenta sigue activa. En Venezuela el medio de cobro es [COMPLETAR]. La regla para convertir ese cobro a la moneda en que se paga la comisión es [COMPLETAR]. Hasta definirla, los ejemplos de este documento están en dólares de lista y no representan un flujo ya convertido.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Esquema de compensación</summary>
+          <div class="body">
+            <p>La compensación del director o de la directora de expansión tiene dos partes.</p>
+            <ul>
+              <li>Una base mensual, o un anticipo asociado a hitos. Modalidad, monto y moneda: [COMPLETAR].</li>
+              <li>Una comisión del 7,5% sobre los ingresos de suscripción efectivamente cobrados en la red. Las cancelaciones y los cobros que no se concreten se descuentan.</li>
+            </ul>
+            <p>La comisión no se calcula sobre un registro ni sobre una cuenta que todavía no paga. El 7,5% es la fila del director o de la directora en la tabla del fondo, y no se suma nada por fuera de ese 30%.</p>
+          </div>
+        </details>
+        <details>
           <summary>Fondo de expansión</summary>
           <div class="body">
-            <p>Queremos que las personas que ayuden a crecer la plataforma también se beneficien de ese crecimiento.</p>
-            <p>Por eso se contempla un fondo de expansión equivalente hasta al 30% de los ingresos generados por las suscripciones verificadas.</p>
-            <p>Ese fondo se utilizará para:</p>
-            <ul>
-              <li>Comisiones.</li>
-              <li>Bonos por resultados.</li>
-              <li>Programas de referidos.</li>
-              <li>Incentivos para líderes y colaboradores.</li>
-            </ul>
-            <p>La distribución se define con flexibilidad, para negociar según el aporte de cada persona y la capacidad de crecimiento que tenga dentro de su sector.</p>
+            <p>Hay un fondo de expansión del 30% de los ingresos de suscripción efectivamente cobrados. La tabla siguiente suma exactamente 30% y no queda un resto por negociar.</p>
+            <table>
+              <thead>
+                <tr><th>Destino</th><th>Porcentaje de lo cobrado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Líderes de área</td><td>15%</td></tr>
+                <tr><td>Director o directora de expansión</td><td>7,5%</td></tr>
+                <tr><td>Bonos y referidos</td><td>7,5%</td></tr>
+                <tr><td>Total del fondo</td><td>30%</td></tr>
+              </tbody>
+            </table>
+            <p>El 15% de líderes se reparte en proporción a lo cobrado en la comunidad de cada líder. Así, la suma de todas las áreas queda en 15% y no lo supera.</p>
+            <p>Bonos y referidos salen del 7,5% y también se calculan sobre suscripciones cobradas. No hay un pago por el solo hecho de anotar a una persona.</p>
           </div>
         </details>
         <details>
           <summary>Participación en la empresa</summary>
           <div class="body">
-            <p>Además del fondo de expansión, existe una participación del 5% en la empresa para quien lidere y consolide esta estructura de crecimiento.</p>
-            <p>Esa participación se gana en el tiempo, acompañando el desarrollo del proyecto y ayudando a convertir esta visión en una operación real.</p>
+            <p>Además del fondo, la propuesta incluye un 5% para quien lidere y consolide esta estructura de crecimiento. Esa participación no reemplaza la comisión.</p>
+            <p>Entidad que la otorga: [COMPLETAR: Mobileapp SpA o la sociedad de DoctoHC].</p>
+            <p>Vesting propuesto: de 3 a 4 años, con un cliff de 12 meses. La duración exacta, 3 o 4 años: [COMPLETAR]. Después del cliff, el devengo mensual o anual: [COMPLETAR].</p>
+            <p>Si la relación termina antes de los 12 meses, la propuesta es que no se consolide participación. Confirmar: [COMPLETAR].</p>
+            <p>Si termina después del cliff, se mantiene la parte ya devengada y se pierde la que falta por devengar. Si una venta u otra salida acelera el resto: [COMPLETAR].</p>
+            <p>Condiciones de salida, incluida la renuncia, el término del contrato o la venta de la sociedad: [COMPLETAR].</p>
           </div>
         </details>
         <details>
@@ -369,6 +475,67 @@
             <p>Para lograrlo necesitamos una red de personas comprometidas con el proyecto, que entiendan cada sector y que nos ayuden a abrir puertas que de otra manera tomarían mucho más tiempo.</p>
           </div>
         </details>
+        <details>
+          <summary>Marco contractual</summary>
+          <div class="body">
+            <p>Las comisiones son una retribución comercial por servicios. Se formalizan en un contrato escrito antes de empezar.</p>
+            <p>Se pagan solo sobre ingresos de suscripción cobrados, descontando cancelaciones y reembolsos.</p>
+            <p>La red de líderes, la relación con los profesionales y los datos de contacto que se generen en la operación son de la empresa. Si el director o la directora se va, esa información y esas relaciones siguen en DoctoHC. El detalle de qué se entrega al salir: [COMPLETAR].</p>
+            <p>El contrato no arma una cadena de personas que cobren por reclutar a otras. Cada pago sale de la suscripción cobrada y cabe en el 30% del fondo.</p>
+            <p class="note">Este apartado es una propuesta comercial. Requiere revisión legal antes de enviarlo o publicarlo.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Primeros 90 días</summary>
+          <div class="body">
+            <p>Hitos:</p>
+            <ul>
+              <li>Días 1 a 30: conocer la plataforma, firmar el contrato y cerrar el mapa de las cinco áreas.</li>
+              <li>Días 31 a 60: proponer un líder para cada área.</li>
+              <li>Días 61 a 90: dejar esos liderazgos en acuerdo. La meta de profesionales verificados en esos 90 días: [COMPLETAR].</li>
+            </ul>
+            <p>En ese periodo el director o la directora recibe:</p>
+            <ul>
+              <li>El contrato firmado y este plan.</li>
+              <li>Acceso a la plataforma y a los materiales de presentación de la red.</li>
+              <li>La base o el anticipo definido en compensación: [COMPLETAR].</li>
+              <li>La comisión del 7,5% solo cuando haya suscripciones cobradas.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Siguiente paso</summary>
+          <div class="body">
+            <p>Para seguir, envía:</p>
+            <ul>
+              <li>Un perfil breve.</li>
+              <li>La experiencia relevante, en especial armando equipos o redes.</li>
+              <li>La red de contactos en salud: en qué áreas y en qué ciudades.</li>
+            </ul>
+            <p>El siguiente paso es una conversación con [COMPLETAR nombre], por [COMPLETAR correo o teléfono].</p>
+          </div>
+        </details>
+        <details>
+          <summary>Pendiente de confirmar</summary>
+          <div class="body">
+            <p>Estos campos quedan en [COMPLETAR] hasta que Mobileapp los defina. No son datos de la operación.</p>
+            <ul>
+              <li>Profesionales verificados a 6 meses y a 12 meses, y si los 1.000 de la primera etapa corresponden a los 12 meses.</li>
+              <li>Dedicación, país de residencia, persona a la que reporta y metas de desempeño.</li>
+              <li>Requisitos excluyentes del perfil.</li>
+              <li>Base mensual o anticipo por hitos: modalidad, monto y moneda.</li>
+              <li>Entidad que otorga el 5%, si el vesting es de 3 o de 4 años, y si después del cliff se devenga por mes o por año.</li>
+              <li>Qué pasa con el 5% antes del cliff, si una venta acelera el resto, y las condiciones de salida.</li>
+              <li>Tracción: usuarios verificados, ingresos mensuales, ciudades y medios de pago.</li>
+              <li>Medio de cobro en Venezuela y regla de conversión de la comisión.</li>
+              <li>Precio de cadenas de farmacias y cifra de laboratorios clínicos.</li>
+              <li>Fuente oficial de médicos, enfermería, farmacias y corredores.</li>
+              <li>Meta de verificados en los primeros 90 días.</li>
+              <li>Nombre y vía de contacto del siguiente paso.</li>
+              <li>Revisión legal del marco contractual antes de enviar la propuesta.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -377,78 +544,77 @@
         <details open>
           <summary>Ingreso recurrente</summary>
           <div class="body">
-            <p>La idea de este modelo es que todos ganen cuando la comunidad crece.</p>
-            <p>Los ingresos son mensuales y recurrentes mientras los profesionales continúen activos dentro de DoctoHC.</p>
-            <p>Para los ejemplos utilizaremos el plan de verificación profesional de USD 9,99 al mes.</p>
+            <p>La suscripción se cobra cada mes mientras la cuenta sigue activa. Si se cancela, deja de entrar en la base.</p>
+            <p>Los ejemplos usan los precios por rol y la mezcla del arranque. El ingreso resultante es USD 8,24 por usuario al mes. No usan USD 9,99 para todos.</p>
+            <p>Son ejemplos con supuestos explícitos. No son un ingreso comprometido.</p>
           </div>
         </details>
         <details>
           <summary>Escenario 1: arranque</summary>
           <div class="body">
-            <p>Supongamos que entre todos los líderes logramos alcanzar:</p>
+            <p>Supuesto: entre todos los líderes se alcanza esta mezcla, y todas esas suscripciones se cobran.</p>
             <ul>
-              <li>500 médicos</li>
-              <li>200 enfermeras</li>
-              <li>50 farmacias</li>
-              <li>30 laboratorios</li>
-              <li>20 corredores de seguros</li>
+              <li>500 médicos × USD 9,99 = USD 4.995,00</li>
+              <li>200 de enfermería × USD 3,99 = USD 798,00</li>
+              <li>50 farmacias × USD 7,99 = USD 399,50</li>
+              <li>30 laboratorios × USD 7,99 = USD 239,70</li>
+              <li>20 corredores de seguros × USD 7,99 = USD 159,80</li>
             </ul>
-            <p>Total aproximado: 800 profesionales y empresas verificadas.</p>
-            <p>Facturación aproximada: USD 7.992 mensuales.</p>
-            <p>Si se destina el 30% al crecimiento: USD 2.397 mensuales.</p>
-            <p>De ese monto se benefician el responsable de expansión, los líderes de cada área, y los incentivos especiales de crecimiento.</p>
+            <p>Total: 800 cuentas. Facturación: USD 6.592,00 al mes. Ingreso por usuario: USD 8,24.</p>
+            <p>Fondo del 30%: USD 1.977,60. De ese monto, líderes USD 988,80 (15%), director o directora USD 494,40 (7,5%) y bonos y referidos USD 494,40 (7,5%).</p>
           </div>
         </details>
         <details>
           <summary>Escenario 2: consolidación inicial</summary>
           <div class="body">
-            <p>Supongamos que alcanzamos 2.500 profesionales activos.</p>
-            <p>Facturación aproximada: USD 24.975 mensuales.</p>
-            <p>Fondo de crecimiento (30%): USD 7.492 mensuales.</p>
-            <p>En este punto ya es posible que los líderes más activos generen ingresos mensuales relevantes solamente por mantener y hacer crecer sus comunidades.</p>
+            <p>Supuesto: 2.500 cuentas activas y cobradas, con la misma mezcla y el mismo ingreso por usuario de USD 8,24.</p>
+            <p>Facturación: USD 20.600,00 al mes.</p>
+            <p>Fondo del 30%: USD 6.180,00. Líderes USD 3.090,00 (15%), director o directora USD 1.545,00 (7,5%) y bonos y referidos USD 1.545,00 (7,5%).</p>
+            <p>Si una cuenta se cancela, sale de esta base. La cifra no asume un ingreso por el solo hecho de mantener una comunidad.</p>
           </div>
         </details>
         <details>
           <summary>Escenario 3: meta principal</summary>
           <div class="body">
-            <p>Supongamos que alcanzamos 5.000 profesionales activos.</p>
-            <p>Facturación aproximada: USD 49.950 mensuales.</p>
-            <p>Fondo de crecimiento (30%): USD 14.985 mensuales.</p>
-            <p>Aquí ya estamos hablando de una estructura donde la red completa puede sostenerse por sí sola.</p>
-            <p>Los responsables de área tendrían ingresos recurrentes cada mes y la responsable de expansión estaría participando del crecimiento de toda la red.</p>
+            <p>Supuesto: 5.000 cuentas activas y cobradas, con la misma mezcla y USD 8,24 por usuario.</p>
+            <p>Facturación: USD 41.200,00 al mes.</p>
+            <p>Fondo del 30%: USD 12.360,00. Líderes USD 6.180,00 (15%), director o directora USD 3.090,00 (7,5%) y bonos y referidos USD 3.090,00 (7,5%).</p>
+            <p>El ejemplo muestra el reparto del fondo. No afirma que la red se financie sola.</p>
           </div>
         </details>
         <details>
           <summary>Ingreso del líder de área</summary>
           <div class="body">
-            <p>Imaginemos que un responsable desarrolla una comunidad de 500 profesionales activos.</p>
-            <p>Esos 500 profesionales generan aproximadamente USD 4.995 mensuales.</p>
-            <p>Si recibe una participación del 20% sobre su comunidad: USD 999 mensuales.</p>
-            <p>Si logra desarrollar una comunidad de 1.000 profesionales: USD 1.998 mensuales.</p>
-            <p>Mientras esa comunidad permanezca activa, los ingresos continúan.</p>
+            <p>Supuesto: el 15% de líderes se reparte según lo cobrado en cada comunidad, y la comunidad tiene la misma mezcla del arranque.</p>
+            <p>Una comunidad de 500 cuentas genera 500 × USD 8,24 = USD 4.120,00 al mes. El 15% de esa comunidad es USD 618,00 al mes.</p>
+            <p>Una comunidad de 1.000 cuentas, con la misma mezcla, genera USD 8.240,00 al mes. El 15% es USD 1.236,00 al mes.</p>
+            <p>La comisión sigue mientras esas suscripciones se cobren, y se detiene en las que se cancelan. La suma de todas las áreas no supera el 15% del total cobrado.</p>
           </div>
         </details>
         <details>
-          <summary>Ingreso de la responsable de expansión</summary>
+          <summary>Ingreso del director o la directora de expansión</summary>
           <div class="body">
-            <p>La responsable de expansión construye y coordina toda la red. Por esa razón participa de los resultados generales del ecosistema.</p>
-            <p>Si la red completa genera USD 50.000 mensuales y recibe un 10% de los ingresos generados por la red: USD 5.000 mensuales.</p>
-            <p>Si la red alcanza USD 100.000 mensuales, su participación podría representar USD 10.000 mensuales.</p>
-            <p>Esto se suma a la participación inicial del 5% en el proyecto.</p>
+            <p>El director o la directora coordina la red completa. La comisión es el 7,5% de lo cobrado en toda la red, no un porcentaje distinto por escenario.</p>
+            <ul>
+              <li>En el arranque, USD 6.592,00 cobrados dan USD 494,40.</li>
+              <li>Con 2.500 cuentas y la mezcla del arranque, USD 20.600,00 cobrados dan USD 1.545,00.</li>
+              <li>Con 5.000 cuentas y la misma mezcla, USD 41.200,00 cobrados dan USD 3.090,00.</li>
+            </ul>
+            <p>Esto es independiente del 5% de participación, que se describe en el plan y todavía tiene condiciones por definir.</p>
           </div>
         </details>
         <details>
           <summary>Fundamento del modelo</summary>
           <div class="body">
-            <p>Los intereses quedan alineados.</p>
+            <p>El reparto está definido de antemano y sale de lo que se cobra.</p>
             <ul>
-              <li>DoctoHC crece.</li>
-              <li>Los líderes de cada área crecen.</li>
-              <li>La responsable de expansión crece.</li>
-              <li>La comunidad recibe más valor.</li>
+              <li>DoctoHC recibe el ingreso de la suscripción, neto del fondo del 30%.</li>
+              <li>Los líderes de área participan del 15% según lo cobrado en su comunidad.</li>
+              <li>El director o la directora de expansión recibe el 7,5% de lo cobrado en la red.</li>
+              <li>Bonos y referidos caben en el 7,5% restante.</li>
             </ul>
-            <p>Se recompensa la construcción de relaciones duraderas y comunidades activas dentro de la plataforma.</p>
-            <p>La meta es construir una red profesional sólida que siga creciendo durante años.</p>
+            <p>La comisión acompaña a las suscripciones que siguen activas y pagadas.</p>
+            <p>La meta de esta etapa es una red de cinco áreas, con cuentas verificadas que pagan.</p>
           </div>
         </details>
       </div>
