@@ -32,7 +32,7 @@ function leadsApi(): Plugin {
       if (env.SUPABASE_URL) process.env.SUPABASE_URL ??= env.SUPABASE_URL;
       if (env.SUPABASE_SERVICE_ROLE_KEY) process.env.SUPABASE_SERVICE_ROLE_KEY ??= env.SUPABASE_SERVICE_ROLE_KEY;
 
-      server.middlewares.use("/api/leads", (req, res) => {
+      for (const route of ["/api/leads", "/api/interest"]) server.middlewares.use(route, (req, res) => {
         const chunks: Buffer[] = [];
         req.on("data", (chunk: Buffer | string) => {
           chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
@@ -45,12 +45,12 @@ function leadsApi(): Plugin {
             if (contentType) headers.set("content-type", contentType);
             if (origin) headers.set("origin", origin);
             const host = headerValue(req.headers.host) ?? "127.0.0.1";
-            const request = new Request(`http://${host}/api/leads`, {
+            const request = new Request(`http://${host}${route}`, {
               method: req.method,
               headers,
               body: req.method === "GET" || req.method === "HEAD" ? undefined : Buffer.concat(chunks),
             });
-            const module = await server.ssrLoadModule("/api/leads.ts");
+            const module = await server.ssrLoadModule(`${route}.ts`);
             const handle = module.default?.fetch ?? module.POST ?? module.default;
             const response = await handle(request);
             res.statusCode = response.status;
@@ -134,6 +134,7 @@ export default defineConfig({
         oportunidades: resolve("oportunidades/index.html"),
         acomprarya: resolve("oportunidades/acomprarya/index.html"),
         docto: resolve("oportunidades/docto/index.html"),
+        noachcenter: resolve("oportunidades/noachcenter/index.html"),
         metodo: resolve("como-trabajamos/index.html"),
         nosotros: resolve("nosotros/index.html"),
         clientes: resolve("clientes/index.html"),

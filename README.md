@@ -8,6 +8,7 @@ Sitio de Mobileapp Business Development SpA. Presenta las oportunidades del port
 - `/oportunidades/` Oportunidades del portafolio
 - `/oportunidades/acomprarya/` Ficha de AComprarYa
 - `/oportunidades/docto/` Ficha de Docto
+- `/oportunidades/noachcenter/` Ficha de Noachcenter
 - `/servicios/` Acompañamiento tecnológico
 - `/como-trabajamos/` Cómo trabajamos
 - `/nosotros/` Nosotros
@@ -21,6 +22,7 @@ Cada página es un documento HTML propio, para que pueda indexarse como el inici
 
 - **AComprarYa:** software en producción y en etapa de validación comercial con dos vendedores. Tiene un operador logístico conectado por API. Mobileapp informa que aún no hay ventas.
 - **Docto:** plataforma web en producción en Chile y Venezuela; su aplicación móvil espera aprobación de publicación en Play Store. Mobileapp informa que aún no hay campañas de captación ni pagos dentro de la plataforma.
+- **Noachcenter:** sistema de reservas para hoteles, en producción. Su sitio informa un caso real, Hotel Muzzone. Información tomada de noachcenter.com el 26 de diciembre de 2026.
 - **Calculadólar:** proyecto propio de Mobileapp en desarrollo y no disponible actualmente para adquisición o inversión.
 - **AS Electronic y Valma Seguridad:** proyectos tecnológicos realizados para clientes; no forman parte del portafolio de inversión.
 
@@ -43,9 +45,19 @@ Vercel publica el entorno Production desde la rama `main`. El dominio `mobileapp
 
 GitHub Actions valida los cambios con `npm ci`, `npm test` y `npm run build`; ya no publica otra copia en GitHub Pages. El build de Vercel utiliza la raíz del sitio y genera `dist/`. La revisión local también comprobó el build con `VITE_BASE=/mobileapp/` para verificar compatibilidad de las rutas y assets si se necesitara esa base en otro entorno.
 
-## Esta entrega
+## Reacciones e interesados
 
-El formulario comercial está temporalmente desactivado en el sitio. La API de `POST /api/leads` exige `MOBILEAPP_LEADS_ENABLED=true` antes de leer o procesar una solicitud; sin esa variable responde 503 y no escribe en Supabase. La versión publicada incluye un aviso provisional de privacidad.
+Los botones Me gusta, Estoy interesado y Más información usan `GET` y `POST /api/interest`. El conteo público sale de `mob_project_reactions` y los datos de contacto se guardan en `mob_project_contacts`, que nunca se expone en el sitio.
+
+- Requiere la migración `20261226170000_project_interest.sql` y las variables `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en Vercel. Sin ellas, los botones y las barras no aparecen.
+- No depende de `MOBILEAPP_LEADS_ENABLED`, que solo controla `/api/leads`.
+- Las vistas previas de Vercel muestran el conteo, pero no guardan nada.
+- Los contactos se eliminan a los 12 meses, salvo los que tengan `status = 'cliente'`. Si cambia el aviso de privacidad, actualiza `interestConsentVersion` en `src/interest.ts`.
+- Para sumar un proyecto, agrégalo a `projects` en `src/interest.ts` y pon `data-project-actions` en su tarjeta.
+
+## Formulario comercial
+
+El formulario comercial está temporalmente desactivado en el sitio. La API de `POST /api/leads` exige `MOBILEAPP_LEADS_ENABLED=true` antes de leer o procesar una solicitud; sin esa variable responde 503 y no escribe en Supabase. El aviso de privacidad publicado cubre las reacciones y el registro de interesados, no este formulario.
 
 Para habilitar el formulario en una publicación posterior:
 
@@ -57,10 +69,11 @@ Para habilitar el formulario en una publicación posterior:
 
 Proyectos y sitios relacionados (los enlaces llevan a los sitios de cada organización):
 
-La clasificación es distinta del origen de los logotipos: AComprarYa y Docto son oportunidades propias; Calculadólar es un proyecto propio en desarrollo; AS Electronic y Valma Seguridad son trabajos para clientes.
+La clasificación es distinta del origen de los logotipos: AComprarYa, Docto y Noachcenter son oportunidades propias; Calculadólar es un proyecto propio en desarrollo; AS Electronic y Valma Seguridad son trabajos para clientes.
 
 - [AComprarYa](https://acomprarya.com)
 - [Docto](https://doctohc.com)
+- [Noachcenter](https://noachcenter.com)
 - [Calculadólar](https://calculadolar.org)
 - [AS Electronic](https://www.aselectronic.cl)
 - [Valma Seguridad](https://valmaseguridad.cl)
