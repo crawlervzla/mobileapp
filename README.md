@@ -43,6 +43,15 @@ Vercel publica el entorno Production desde la rama `main`. El dominio `mobileapp
 
 GitHub Actions valida los cambios con `npm ci`, `npm test` y `npm run build`; ya no publica otra copia en GitHub Pages. El build de Vercel utiliza la raíz del sitio y genera `dist/`. La revisión local también comprobó el build con `VITE_BASE=/mobileapp/` para verificar compatibilidad de las rutas y assets si se necesitara esa base en otro entorno.
 
+### Cloud Run
+
+El repositorio también puede servirse desde Google Cloud Run con el `Dockerfile`. `server/` entrega `dist/`, monta cada archivo de `api/` en `/api/<nombre>`, sirve `/expansion-docto` y redirige `mobileapp.cl` a `www.mobileapp.cl`. Mientras el DNS apunte a Vercel, ese es el sitio público.
+
+- Prueba local, después de `npm run build`: `npm start` y abre `http://localhost:8080`.
+- El servicio necesita las mismas variables que Vercel: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `EXPANSION_PASSWORD_HASH`, `EXPANSION_SESSION_SECRET` y `EXPANSION_DOCUMENT_KEY`. Guarda las claves en Secret Manager.
+- `VERCEL_ENV` no existe en Cloud Run: un servicio de prueba con las claves reales escribe en la base real.
+- El servidor toma como IP del visitante el último valor de `x-forwarded-for`, que es el que agrega Cloud Run. Si se pone un balanceador o el proxy de Cloudflare delante, hay que ajustar `trustedIp` en `server/app.ts`.
+
 ## Esta entrega
 
 El formulario comercial está temporalmente desactivado en el sitio. La API de `POST /api/leads` exige `MOBILEAPP_LEADS_ENABLED=true` antes de leer o procesar una solicitud; sin esa variable responde 503 y no escribe en Supabase. La versión publicada incluye un aviso provisional de privacidad.
