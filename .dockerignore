@@ -1,0 +1,11 @@
+.git
+.github
+.vercel
+.env
+.env.*
+node_modules
+dist
+tests
+supabase
+*.log
+api/expansion-document.html
