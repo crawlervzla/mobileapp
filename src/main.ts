@@ -1,4 +1,5 @@
 import { parseLead } from "./lead";
+import { initReactions } from "./reactions";
 
 const page = document.body.dataset.page ?? "";
 
@@ -25,6 +26,8 @@ if (menuToggle && nav) {
     });
   });
 }
+
+initReactions();
 
 const form = document.querySelector<HTMLFormElement>("#lead-form");
 if (form) initLeadForm(form);
